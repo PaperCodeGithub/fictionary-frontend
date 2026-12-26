@@ -1,4 +1,4 @@
-# Fictionary — Dark Gothic TCG Frontend
+# Fictionary
 
 Frontend client for **Fictionary** (The Debating Society, NIT Durgapur), redesigned as a playable **Dark Gothic Trading Card Game / CCG** experience inspired by Dark Gothic TCG/CCG Vol. 13.
 
@@ -108,7 +108,3 @@ VITE_REACT_API_CLIENTID=your_google_oauth_client_id
 
 ---
 
-## Notes
-
-- Run `npm run build` to verify the production bundle before deploying.
-- `npm run lint` reports pre-existing repo-wide `react/prop-types` and unused `React` import rules from `eslint.config.js`, plus an unused legacy variable (`bg`) in `src/pages/LoggedInPage.jsx`.
