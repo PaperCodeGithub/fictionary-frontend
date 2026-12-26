@@ -1,0 +1,297 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(5, 4, 7, 0.88);
+  animation: overlayFade 0.28s ease both;
+  overflow: hidden;
+}
+
+.aura {
+  position: absolute;
+  width: min(520px, 95vw);
+  height: min(520px, 95vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(139, 30, 36, 0.28) 0%,
+    rgba(197, 160, 89, 0.1) 42%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: auraPulse 2.8s ease-in-out infinite;
+}
+
+.burst {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 2px solid rgba(217, 188, 122, 0.85);
+  box-shadow: 0 0 40px rgba(217, 188, 122, 0.5);
+  pointer-events: none;
+  animation: sealBurst 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.stage {
+  position: relative;
+  z-index: 2;
+  width: min(390px, 100%);
+  perspective: 1400px;
+  animation: cardSummon 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card3d {
+  position: relative;
+  width: 100%;
+  min-height: 410px;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.34, 1.28, 0.42, 1);
+}
+
+.card3dFlipped {
+  transform: rotateY(180deg);
+}
+
+.face {
+  width: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.faceBack {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(0deg);
+}
+
+.faceFront {
+  position: relative;
+  transform: rotateY(180deg);
+}
+
+.frameFull {
+  height: 100%;
+  min-height: 410px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sealed Oracle Back */
+.sealedInner {
+  flex: 1;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+  padding: 40px 26px 24px;
+}
+
+.runeCircle {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  display: grid;
+  place-items: center;
+}
+
+.runeDash {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(197, 160, 89, 0.56);
+  animation: spinSlow 9s linear infinite;
+}
+
+.waxSeal {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid #d9bc7a;
+  background: radial-gradient(circle at 35% 30%, #a92b33, #4a0f14 76%);
+  color: #f3ece0;
+  box-shadow:
+    0 0 28px rgba(169, 72, 80, 0.65),
+    inset 0 0 0 4px rgba(217, 188, 122, 0.22);
+  animation: sealGlow 1.1s ease-in-out infinite alternate;
+}
+
+.sealedNote {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.sparkRow {
+  display: inline-flex;
+  gap: 10px;
+}
+
+.sparkRow span {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: #c5a059;
+  animation: sparkBlink 1.1s ease-in-out infinite;
+}
+
+.sparkRow span:nth-child(2) {
+  animation-delay: 0.2s;
+  background: #a94850;
+}
+
+.sparkRow span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Revealed Clue Front */
+.revealedInner {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 16px;
+  padding: 36px 24px 18px;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.closeBtn:hover {
+  color: var(--accent-gold-bright);
+}
+
+.oracleEmblem {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(217, 188, 122, 0.65);
+  background: radial-gradient(circle at 35% 30%, #311a1e, #0c0a0d 74%);
+  color: var(--accent-gold-bright);
+  box-shadow: 0 0 18px rgba(197, 160, 89, 0.22);
+}
+
+.clueScroll {
+  width: 100%;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 20px 16px;
+  border: 1px solid rgba(197, 160, 89, 0.24);
+  background: rgba(8, 7, 10, 0.8);
+}
+
+.clueText {
+  margin: 0;
+  color: var(--text-ivory);
+  font-family: var(--font-body);
+  font-size: clamp(18px, 0.7vw + 16px, 21px);
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+
+.clueText a {
+  color: var(--accent-gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@keyframes overlayFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cardSummon {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sealBurst {
+  from {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+
+@keyframes auraPulse {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes sealGlow {
+  from {
+    transform: scale(0.94);
+    box-shadow: 0 0 18px rgba(169, 72, 80, 0.45);
+  }
+  to {
+    transform: scale(1.06);
+    box-shadow: 0 0 36px rgba(217, 188, 122, 0.55);
+  }
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sparkBlink {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: rotate(45deg) scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(45deg) scale(1.25);
+  }
+}

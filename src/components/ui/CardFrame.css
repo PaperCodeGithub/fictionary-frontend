@@ -1,0 +1,168 @@
+.tcg-frame {
+  position: relative;
+  border: 1px solid rgba(197, 160, 89, 0.34);
+  background: linear-gradient(180deg, #151318 0%, #0d0c10 100%);
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(235, 227, 213, 0.08),
+    inset 0 0 0 4px rgba(7, 8, 10, 0.55);
+  overflow: hidden;
+  transition:
+    transform 0.28s var(--ease-relic),
+    border-color 0.28s var(--ease-relic),
+    box-shadow 0.28s var(--ease-relic);
+}
+
+.tcg-frame--crimson {
+  border-color: rgba(169, 72, 80, 0.48);
+  background: linear-gradient(180deg, #1b1215 0%, #0d0a0c 100%);
+}
+
+.tcg-frame--relic {
+  border-color: rgba(197, 160, 89, 0.44);
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(139, 30, 36, 0.16), transparent 65%),
+    linear-gradient(180deg, #171419 0%, #0b0a0d 100%);
+}
+
+.tcg-frame--interactive {
+  cursor: pointer;
+}
+
+.tcg-frame--interactive:hover {
+  transform: translateY(-4px);
+  border-color: rgba(217, 188, 122, 0.66);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.72),
+    0 0 28px rgba(197, 160, 89, 0.1);
+}
+
+.tcg-frame--interactive:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.tcg-frame__inner-border {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(197, 160, 89, 0.16);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tcg-frame__content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Corner Filigree SVGs */
+.tcg-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  color: rgba(197, 160, 89, 0.78);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.tcg-corner--tl {
+  top: 4px;
+  left: 4px;
+}
+
+.tcg-corner--tr {
+  top: 4px;
+  right: 4px;
+  transform: scaleX(-1);
+}
+
+.tcg-corner--bl {
+  bottom: 4px;
+  left: 4px;
+  transform: scaleY(-1);
+}
+
+.tcg-corner--br {
+  bottom: 4px;
+  right: 4px;
+  transform: scale(-1, -1);
+}
+
+/* Subtle restrained foil sheen */
+.tcg-frame__sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(217, 188, 122, 0.08) 44%,
+    rgba(235, 227, 213, 0.12) 50%,
+    rgba(169, 72, 80, 0.07) 56%,
+    transparent 78%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.85s var(--ease-relic), opacity 0.35s ease;
+}
+
+.tcg-frame--foil:hover .tcg-frame__sheen {
+  opacity: 1;
+  transform: translateX(120%);
+}
+
+/* Bottom diamond pips (Vol. 13 signature detail) */
+.tcg-frame__pips {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 0 14px;
+}
+
+.tcg-frame__pip {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: 1px solid rgba(197, 160, 89, 0.65);
+  background: #8b1e24;
+  box-shadow: 0 0 6px rgba(139, 30, 36, 0.45);
+}
+
+/* Parchment scroll banner header */
+.tcg-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 18px;
+  border-top: 1px solid rgba(197, 160, 89, 0.55);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.55);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(197, 160, 89, 0.14) 18%,
+    rgba(30, 24, 22, 0.92) 50%,
+    rgba(197, 160, 89, 0.14) 82%,
+    transparent 100%
+  );
+}
+
+.tcg-banner__text {
+  font-family: var(--font-title);
+  font-size: clamp(10px, 0.3vw + 9px, 12px);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-gold-bright);
+}
+
+.tcg-banner__diamond {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--accent-gold);
+  flex-shrink: 0;
+}

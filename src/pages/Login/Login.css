@@ -1,0 +1,179 @@
+.tcg-login-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 5vw, 48px) clamp(14px, 4vw, 24px);
+  overflow-x: clip;
+}
+
+.tcg-login-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(720px, 100%);
+}
+
+/* Fanned gothic card backs flanking the central relic */
+.fan-card {
+  position: absolute;
+  width: 280px;
+  height: 410px;
+  border: 1px solid rgba(197, 160, 89, 0.28);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(139, 30, 36, 0.22), transparent 62%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(197, 160, 89, 0.03) 0 8px,
+      transparent 8px 16px
+    ),
+    #0e0c11;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.fan-card__sigil {
+  width: 72px;
+  height: 72px;
+  border: 1px solid rgba(197, 160, 89, 0.34);
+  transform: rotate(45deg);
+  box-shadow: inset 0 0 0 8px rgba(139, 30, 36, 0.2);
+}
+
+.fan-card--left {
+  transform: translateX(-118px) rotate(-13deg);
+}
+
+.fan-card--right {
+  transform: translateX(118px) rotate(13deg);
+}
+
+.tcg-login-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(440px, 100%);
+}
+
+.tcg-login-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: clamp(30px, 6vw, 44px) clamp(22px, 5vw, 36px) 20px;
+}
+
+.tcg-login-arch {
+  position: relative;
+  width: 90px;
+  height: 102px;
+  display: grid;
+  place-items: center;
+  border-radius: 45px 45px 4px 4px;
+  border: 1px solid rgba(197, 160, 89, 0.56);
+  background:
+    radial-gradient(circle at 50% 35%, rgba(139, 30, 36, 0.38), transparent 72%),
+    #0b0a0d;
+  box-shadow: inset 0 0 0 4px rgba(197, 160, 89, 0.12);
+}
+
+.tcg-login-ring {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px dashed rgba(197, 160, 89, 0.38);
+  animation: tcg-spin 22s linear infinite;
+}
+
+.tcg-login-sigil {
+  position: relative;
+  color: var(--accent-gold-bright);
+}
+
+.tcg-login-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 6vw, 40px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+  color: var(--text-ivory);
+}
+
+.tcg-login-title span {
+  color: var(--accent-crimson-bright);
+}
+
+.tcg-login-subtitle {
+  margin: 0;
+  max-width: 32ch;
+  font-family: var(--font-body);
+  font-size: clamp(16px, 0.5vw + 14px, 18px);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.tcg-login-status {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(197, 160, 89, 0.36);
+  background: rgba(197, 160, 89, 0.08);
+  color: var(--accent-gold-bright);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.tcg-login-status--error {
+  border-color: rgba(169, 72, 80, 0.62);
+  background: rgba(139, 30, 36, 0.18);
+  color: #f2c4c7;
+}
+
+.tcg-login-btn {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 4px;
+}
+
+.tcg-login-codex {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-family: var(--font-title);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  transition: color 0.2s ease;
+}
+
+.tcg-login-codex:hover {
+  color: var(--text-ivory);
+}
+
+.tcg-spin-icon {
+  animation: tcg-spin 0.9s linear infinite;
+}
+
+.tcg-login-footnote {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(158, 147, 134, 0.72);
+}
+
+@media (max-width: 720px) {
+  .fan-card {
+    display: none;
+  }
+}

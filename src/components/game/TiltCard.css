@@ -1,0 +1,32 @@
+.tilt-card {
+  perspective: 960px;
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  --glare: 0;
+}
+
+.tilt-card__inner {
+  position: relative;
+  height: 100%;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.tilt-card__glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  opacity: var(--glare);
+  background: radial-gradient(
+    260px circle at var(--gx) var(--gy),
+    rgba(217, 188, 122, 0.14),
+    rgba(235, 227, 213, 0.04) 40%,
+    transparent 70%
+  );
+  transition: opacity 0.25s ease;
+}

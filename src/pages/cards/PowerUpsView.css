@@ -1,0 +1,72 @@
+.tcg-item-card {
+  height: 100%;
+}
+
+.tcg-item-card__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 18px 8px;
+  text-align: center;
+}
+
+.tcg-item-card__art-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(197, 160, 89, 0.28);
+  background: radial-gradient(circle at 50% 45%, rgba(139, 30, 36, 0.16), #08070a 78%);
+  overflow: hidden;
+  padding: 10px;
+}
+
+.tcg-item-card__art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s var(--ease-relic);
+}
+
+.tcg-item-card:hover .tcg-item-card__art {
+  transform: scale(1.03);
+}
+
+.tcg-item-card__cost {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid rgba(197, 160, 89, 0.58);
+  background: rgba(11, 10, 13, 0.92);
+  color: var(--accent-gold-bright);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tcg-item-card__banner {
+  width: 100%;
+}
+
+.tcg-item-card__desc {
+  margin: 0;
+  min-height: 44px;
+  color: var(--text-parchment);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.48;
+  opacity: 0.9;
+}
+
+.tcg-item-card__cta {
+  width: 100%;
+  min-height: 46px;
+  margin-top: auto;
+}

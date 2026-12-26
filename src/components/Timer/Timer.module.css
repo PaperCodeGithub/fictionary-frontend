@@ -1,0 +1,32 @@
+.clock {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 18px);
+  font-variant-numeric: tabular-nums;
+}
+
+.element {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.element p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-ivory);
+  line-height: 1.05;
+}
+
+.element span {
+  font-family: var(--font-title);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}

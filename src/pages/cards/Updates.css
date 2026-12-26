@@ -1,0 +1,145 @@
+.chronicles-inner {
+  width: min(820px, 100%);
+  margin: 0 auto;
+}
+
+.chronicles-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: clamp(24px, 4vw, 38px);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.24);
+}
+
+.chronicles-subtitle {
+  margin: 10px 0 0;
+  max-width: 50ch;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: clamp(16px, 0.5vw + 14px, 18px);
+  line-height: 1.5;
+}
+
+.chronicles-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border: 1px solid rgba(169, 72, 80, 0.48);
+  background: rgba(139, 30, 36, 0.16);
+  font-family: var(--font-title);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-parchment);
+}
+
+.chronicles-live-icon {
+  color: var(--accent-crimson-bright);
+  animation: arena-pulse 2s ease-in-out infinite;
+}
+
+.chronicles-live-badge strong {
+  padding-left: 9px;
+  border-left: 1px solid rgba(197, 160, 89, 0.34);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-gold-bright);
+}
+
+.chronicles-board {
+  position: relative;
+  padding-left: 34px;
+}
+
+.chronicles-spine {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 12px;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(197, 160, 89, 0.65),
+    rgba(139, 30, 36, 0.45) 55%,
+    rgba(197, 160, 89, 0.15)
+  );
+}
+
+.chronicles-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chronicles-item {
+  position: relative;
+}
+
+.chronicles-node {
+  position: absolute;
+  left: -34px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(197, 160, 89, 0.62);
+  background: #140f13;
+  color: var(--accent-gold-bright);
+  box-shadow: 0 0 12px rgba(197, 160, 89, 0.2);
+}
+
+.chronicle-plaque {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  border: 1px solid rgba(197, 160, 89, 0.24);
+  border-left: 3px solid var(--accent-crimson-bright);
+  background: linear-gradient(90deg, rgba(22, 18, 22, 0.95), rgba(11, 10, 13, 0.92));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.chronicle-plaque:hover {
+  border-color: rgba(197, 160, 89, 0.52);
+  transform: translateX(3px);
+}
+
+.chronicle-plaque__marker {
+  width: 8px;
+  height: 8px;
+  margin-top: 8px;
+  transform: rotate(45deg);
+  background: var(--accent-crimson);
+  border: 1px solid var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.chronicle-plaque__text {
+  margin: 0;
+  color: var(--text-parchment);
+  font-family: var(--font-body);
+  font-size: clamp(16px, 0.5vw + 14px, 18px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@keyframes arena-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}

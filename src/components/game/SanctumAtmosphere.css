@@ -1,0 +1,364 @@
+/* =====================================================================
+   SANCTUM ATMOSPHERE — Dramatic Dark Gothic Cathedral World
+===================================================================== */
+
+.sanctum-atmo {
+  --realm-primary: rgba(178, 42, 52, 0.44);
+  --realm-secondary: rgba(214, 170, 92, 0.3);
+  --realm-horizon: rgba(142, 36, 46, 0.36);
+  --realm-stroke: #c5a059;
+  --realm-brazier: rgba(232, 118, 52, 0.34);
+  --realm-ray: rgba(235, 206, 158, 0.085);
+  --realm-filter: saturate(1.06) contrast(1.08) brightness(0.76);
+
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: #120d11;
+}
+
+/* Per-page realm palettes — distinct moods while staying one world */
+.sanctum-atmo--arena {
+  --realm-primary: rgba(190, 42, 52, 0.48);
+  --realm-secondary: rgba(217, 172, 92, 0.28);
+  --realm-horizon: rgba(154, 38, 48, 0.4);
+  --realm-stroke: #d6ad62;
+  --realm-brazier: rgba(238, 108, 48, 0.42);
+  --realm-ray: rgba(238, 186, 148, 0.09);
+  --realm-filter: saturate(1.12) contrast(1.1) brightness(0.76);
+}
+
+.sanctum-atmo--legends {
+  --realm-primary: rgba(218, 172, 82, 0.44);
+  --realm-secondary: rgba(168, 48, 54, 0.28);
+  --realm-horizon: rgba(188, 138, 62, 0.36);
+  --realm-stroke: #e2be70;
+  --realm-brazier: rgba(238, 168, 64, 0.38);
+  --realm-ray: rgba(246, 222, 162, 0.11);
+  --realm-filter: sepia(0.3) saturate(1.08) contrast(1.08) brightness(0.8);
+}
+
+.sanctum-atmo--arsenal {
+  --realm-primary: rgba(156, 36, 62, 0.44);
+  --realm-secondary: rgba(212, 166, 88, 0.3);
+  --realm-horizon: rgba(118, 38, 72, 0.36);
+  --realm-stroke: #c9a25c;
+  --realm-brazier: rgba(224, 118, 58, 0.36);
+  --realm-ray: rgba(232, 198, 168, 0.09);
+  --realm-filter: saturate(1.0) contrast(1.1) brightness(0.76);
+}
+
+.sanctum-atmo--vault {
+  --realm-primary: rgba(228, 168, 72, 0.48);
+  --realm-secondary: rgba(162, 54, 34, 0.34);
+  --realm-horizon: rgba(184, 118, 46, 0.38);
+  --realm-stroke: #e6be6a;
+  --realm-brazier: rgba(248, 152, 56, 0.44);
+  --realm-ray: rgba(252, 214, 146, 0.12);
+  --realm-filter: sepia(0.38) saturate(1.14) contrast(1.08) brightness(0.8);
+}
+
+.sanctum-atmo--chronicles {
+  --realm-primary: rgba(142, 118, 164, 0.38);
+  --realm-secondary: rgba(182, 52, 62, 0.3);
+  --realm-horizon: rgba(98, 78, 118, 0.36);
+  --realm-stroke: #c9b59e;
+  --realm-brazier: rgba(206, 98, 88, 0.32);
+  --realm-ray: rgba(220, 214, 240, 0.09);
+  --realm-filter: saturate(0.82) contrast(1.08) brightness(0.78);
+}
+
+.sanctum-atmo--codex {
+  --realm-primary: rgba(206, 158, 86, 0.42);
+  --realm-secondary: rgba(148, 40, 48, 0.32);
+  --realm-horizon: rgba(138, 92, 54, 0.34);
+  --realm-stroke: #d6b26a;
+  --realm-brazier: rgba(242, 152, 66, 0.38);
+  --realm-ray: rgba(246, 218, 170, 0.11);
+  --realm-filter: sepia(0.36) saturate(1.02) contrast(1.06) brightness(0.78);
+}
+
+.sanctum-atmo--gate,
+.sanctum-atmo--finale {
+  --realm-primary: rgba(188, 42, 52, 0.46);
+  --realm-secondary: rgba(222, 176, 92, 0.3);
+  --realm-horizon: rgba(146, 36, 46, 0.38);
+  --realm-stroke: #d9b468;
+  --realm-brazier: rgba(240, 120, 52, 0.4);
+  --realm-ray: rgba(242, 206, 156, 0.1);
+  --realm-filter: saturate(1.08) contrast(1.1) brightness(0.76);
+}
+
+/* Layer 1: Clearly visible Gothic artwork */
+.sanctum-atmo__art {
+  position: absolute;
+  inset: -4%;
+  background: url('/assets/fictionary-gothic-realm.png') center 40% / cover no-repeat;
+  filter: var(--realm-filter);
+  animation: sanctum-drift 48s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Layer 2: Volumetric moonlight / cathedral god-rays */
+.sanctum-atmo__rays {
+  position: absolute;
+  inset: -15%;
+  background:
+    conic-gradient(
+      from 165deg at 50% -12%,
+      transparent 0deg,
+      var(--realm-ray) 7deg,
+      transparent 16deg,
+      var(--realm-ray) 26deg,
+      transparent 35deg,
+      var(--realm-ray) 44deg,
+      transparent 56deg
+    );
+  filter: blur(18px);
+  opacity: 0.9;
+  animation: sanctum-rays 18s ease-in-out infinite alternate;
+}
+
+/* Layer 3: Rich cathedral lighting washes */
+.sanctum-atmo__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 46% at 50% -4%, var(--realm-primary), transparent 68%),
+    radial-gradient(ellipse 48% 44% at 88% 20%, var(--realm-secondary), transparent 65%),
+    radial-gradient(ellipse 48% 44% at 12% 24%, var(--realm-secondary), transparent 65%),
+    radial-gradient(ellipse 95% 36% at 50% 104%, var(--realm-horizon), transparent 66%);
+  mix-blend-mode: screen;
+  opacity: 0.95;
+}
+
+/* Layer 4: Rotating Rose Window / Astrolabe centerpiece */
+.sanctum-atmo__rose {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(760px, 92vw);
+  height: min(760px, 92vw);
+  transform: translate(-50%, -50%);
+  color: var(--realm-stroke);
+  opacity: 0.5;
+  filter: drop-shadow(0 0 24px rgba(197, 160, 89, 0.22));
+}
+
+.sanctum-astrolabe {
+  width: 100%;
+  height: 100%;
+  animation: sanctum-spin 110s linear infinite;
+}
+
+/* Layer 5: Architectural Gothic Lancet Arches framing desktop edges */
+.sanctum-lancet {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(110px, 16vw, 240px);
+  height: 100%;
+  color: var(--realm-stroke);
+  opacity: 0.72;
+}
+
+.sanctum-lancet--left {
+  left: -12px;
+}
+
+.sanctum-lancet--right {
+  right: -12px;
+  transform: scaleX(-1);
+}
+
+/* Layer 6: Glowing corner brazier firelight pools */
+.sanctum-atmo__brazier {
+  position: absolute;
+  bottom: -14%;
+  width: 48vw;
+  height: 44vh;
+  max-width: 620px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--realm-brazier), transparent 68%);
+  mix-blend-mode: screen;
+  animation: sanctum-flicker 3.8s ease-in-out infinite alternate;
+}
+
+.sanctum-atmo__brazier--left {
+  left: -12%;
+}
+
+.sanctum-atmo__brazier--right {
+  right: -12%;
+  animation-delay: -1.7s;
+  animation-duration: 4.4s;
+}
+
+/* Layer 7: Drifting layered horizon mist */
+.sanctum-atmo__mist {
+  position: absolute;
+  left: -10%;
+  bottom: -6%;
+  width: 220%;
+  height: 38%;
+  opacity: 0.34;
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+  background-image:
+    radial-gradient(ellipse 24% 56% at 15% 74%, rgba(205, 162, 134, 0.28), transparent 72%),
+    radial-gradient(ellipse 26% 48% at 44% 62%, rgba(168, 76, 86, 0.26), transparent 72%),
+    radial-gradient(ellipse 22% 52% at 72% 76%, rgba(214, 174, 96, 0.22), transparent 72%),
+    radial-gradient(ellipse 28% 46% at 92% 64%, rgba(154, 94, 102, 0.24), transparent 72%);
+  animation: sanctum-mist 64s linear infinite;
+}
+
+.sanctum-atmo__mist--b {
+  height: 26%;
+  bottom: -8%;
+  opacity: 0.22;
+  animation-duration: 96s;
+  animation-direction: reverse;
+}
+
+/* Layer 8: Soft reading vignette (keeps center rich, edges framed) */
+.sanctum-atmo__shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 78% 72% at 50% 48%,
+    rgba(10, 8, 12, 0.18) 0%,
+    rgba(8, 6, 10, 0.42) 65%,
+    rgba(5, 4, 7, 0.72) 100%
+  );
+}
+
+/* Layer 9: Rising sparks & embers */
+.sanctum-atmo__embers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.sanctum-ember {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 50%;
+  opacity: 0;
+  animation-name: sanctum-ember;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.sanctum-ember--gold {
+  background: radial-gradient(circle, #fff0c2 0%, #d4a852 50%, rgba(197, 160, 89, 0.15) 100%);
+  box-shadow: 0 0 10px rgba(217, 180, 98, 0.8);
+}
+
+.sanctum-ember--crimson {
+  background: radial-gradient(circle, #ffd0b0 0%, #d84b3a 48%, rgba(139, 30, 36, 0.15) 100%);
+  box-shadow: 0 0 10px rgba(216, 75, 58, 0.8);
+}
+
+.sanctum-ember--ivory {
+  background: radial-gradient(circle, #ffffff 0%, #ebe3d5 55%, transparent 100%);
+  box-shadow: 0 0 8px rgba(235, 227, 213, 0.65);
+}
+
+/* Layer 10: Matte vellum film grain */
+.sanctum-atmo__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@keyframes sanctum-drift {
+  from {
+    transform: scale(1.04) translate3d(-1%, -0.6%, 0);
+  }
+  to {
+    transform: scale(1.09) translate3d(1%, 0.6%, 0);
+  }
+}
+
+@keyframes sanctum-rays {
+  from {
+    transform: rotate(-3deg) scale(1);
+    opacity: 0.72;
+  }
+  to {
+    transform: rotate(3deg) scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes sanctum-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sanctum-flicker {
+  0% {
+    opacity: 0.68;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+}
+
+@keyframes sanctum-mist {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes sanctum-ember {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.7);
+  }
+  16% {
+    opacity: 0.92;
+  }
+  78% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--edrift, 24px), -104vh, 0) scale(0.2);
+  }
+}
+
+@media (max-width: 900px) {
+  .sanctum-lancet {
+    width: 72px;
+    opacity: 0.48;
+  }
+
+  .sanctum-atmo__rose {
+    opacity: 0.34;
+  }
+}
+
+@media (max-width: 640px) {
+  .sanctum-lancet {
+    display: none;
+  }
+
+  .sanctum-ember:nth-child(n + 19) {
+    display: none;
+  }
+}

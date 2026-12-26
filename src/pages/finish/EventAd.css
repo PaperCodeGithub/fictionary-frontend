@@ -1,0 +1,89 @@
+.tcg-finished-page {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100dvh - var(--nav-h, 64px));
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 5vw, 48px) clamp(14px, 4vw, 24px) clamp(88px, 10vw, 48px);
+  overflow-x: clip;
+}
+
+.tcg-finished-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(760px, 100%);
+}
+
+.tcg-finished-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(520px, 100%);
+}
+
+.tcg-finished-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: clamp(34px, 6vw, 52px) clamp(22px, 5vw, 38px) 24px;
+}
+
+.tcg-finished-crest {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(197, 160, 89, 0.56);
+  background: radial-gradient(circle at 35% 30%, #2d181c, #0c0a0d 72%);
+  color: var(--accent-gold-bright);
+  margin-bottom: 4px;
+}
+
+.tcg-finished-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 7vw, 52px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.04;
+  color: var(--text-ivory);
+}
+
+.tcg-finished-sub {
+  margin: 8px 0 0;
+  font-family: var(--font-title);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.tcg-finished-event {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 5vw, 36px);
+  color: var(--accent-crimson-bright);
+  letter-spacing: 0.08em;
+}
+
+.tcg-finished-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+  width: 100%;
+}
+
+.tcg-finished-actions .tcg-btn {
+  min-width: 185px;
+}
+
+@media (max-width: 480px) {
+  .tcg-finished-actions .tcg-btn {
+    width: 100%;
+  }
+}

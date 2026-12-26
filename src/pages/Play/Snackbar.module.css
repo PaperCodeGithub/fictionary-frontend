@@ -1,0 +1,55 @@
+.container {
+  position: fixed;
+  top: calc(var(--nav-h, 64px) + 14px);
+  left: 50%;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(460px, calc(100vw - 28px));
+  padding: 12px 20px;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  background: rgba(14, 12, 16, 0.96);
+  color: var(--text-ivory);
+  font-family: var(--font-title);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  transition: transform 0.3s var(--ease-relic), opacity 0.25s ease;
+}
+
+.diamond {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.success {
+  border-color: rgba(197, 160, 89, 0.72);
+}
+
+.success .diamond {
+  background: #c5a059;
+}
+
+.error {
+  border-color: rgba(169, 72, 80, 0.78);
+}
+
+.error .diamond {
+  background: #a94850;
+}
+
+.enter {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.leave {
+  opacity: 0;
+  transform: translate(-50%, -18px);
+}

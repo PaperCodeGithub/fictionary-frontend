@@ -1,0 +1,307 @@
+.tcg-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: min(520px, 100%);
+  min-height: 260px;
+  margin: 24px auto;
+  padding: 40px 24px;
+  text-align: center;
+  border: 1px solid rgba(197, 160, 89, 0.24);
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 40%, rgba(139, 30, 36, 0.14), transparent 70%),
+    linear-gradient(180deg, rgba(20, 18, 22, 0.92), rgba(10, 9, 12, 0.96));
+  overflow: hidden;
+}
+
+.tcg-state--error {
+  border-color: rgba(169, 72, 80, 0.48);
+}
+
+/* =====================================================================
+   ARCANE DECK RITUAL LOADER (TCG-themed, zero circular spinner)
+===================================================================== */
+.tcg-ritual {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+
+.tcg-ritual__halo {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 30, 36, 0.34), rgba(197, 160, 89, 0.1) 52%, transparent 72%);
+  animation: tcg-halo-pulse 2.4s ease-in-out infinite;
+}
+
+.tcg-ritual__rune {
+  position: absolute;
+  pointer-events: none;
+}
+
+.tcg-ritual__rune--outer {
+  width: 108px;
+  height: 108px;
+  border: 1px solid rgba(197, 160, 89, 0.32);
+  transform: rotate(45deg);
+  animation: tcg-diamond-breath 3.6s ease-in-out infinite;
+}
+
+.tcg-ritual__rune--inner {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px dashed rgba(197, 160, 89, 0.28);
+  animation: tcg-rune-turn 14s linear infinite;
+}
+
+.tcg-ritual__deck {
+  position: relative;
+  width: 56px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.tcg-ritual__card {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  border: 1px solid rgba(197, 160, 89, 0.62);
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(197, 160, 89, 0.05) 0 4px,
+      transparent 4px 8px
+    ),
+    linear-gradient(180deg, #1b161b 0%, #0b0a0e 100%);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.68);
+  display: grid;
+  place-items: center;
+  transform-origin: 50% 82%;
+}
+
+.tcg-ritual__card--back {
+  animation: tcg-fan-left 2.2s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.tcg-ritual__card--mid {
+  animation: tcg-fan-right 2.2s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.tcg-ritual__card--front {
+  border-color: rgba(217, 188, 122, 0.85);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(139, 30, 36, 0.35), transparent 68%),
+    linear-gradient(180deg, #21181c 0%, #0c0a0e 100%);
+  animation: tcg-card-hover 2.2s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.tcg-ritual__card-sigil {
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  transform: rotate(45deg);
+}
+
+.tcg-ritual__gem {
+  width: 18px;
+  height: 18px;
+  transform: rotate(45deg);
+  border: 1px solid #f0d7a0;
+  background: #8b1e24;
+  box-shadow: 0 0 14px rgba(169, 72, 80, 0.7), inset 0 0 6px rgba(240, 215, 160, 0.45);
+  animation: tcg-gem-pulse 1.5s ease-in-out infinite alternate;
+}
+
+.tcg-ritual__line {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(217, 188, 122, 0.65), transparent);
+}
+
+.tcg-ritual__line--top {
+  top: 10px;
+}
+
+.tcg-ritual__line--bot {
+  bottom: 10px;
+}
+
+.tcg-ritual__spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #d9bc7a;
+  box-shadow: 0 0 8px rgba(217, 188, 122, 0.85);
+  opacity: 0;
+  z-index: 3;
+}
+
+.tcg-ritual__spark--1 {
+  left: 24%;
+  bottom: 24%;
+  animation: tcg-spark-rise 2.4s 0s ease-out infinite;
+}
+
+.tcg-ritual__spark--2 {
+  right: 22%;
+  bottom: 28%;
+  background: #c06a72;
+  box-shadow: 0 0 8px rgba(192, 106, 114, 0.85);
+  animation: tcg-spark-rise 2.4s 0.8s ease-out infinite;
+}
+
+.tcg-ritual__spark--3 {
+  left: 50%;
+  bottom: 20%;
+  animation: tcg-spark-rise 2.4s 1.6s ease-out infinite;
+}
+
+/* Empty / Error static diamond crest */
+.tcg-state__emblem {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(197, 160, 89, 0.34);
+  transform: rotate(45deg);
+  margin-bottom: 4px;
+}
+
+.tcg-state__emblem .tcg-state__diamond {
+  transform: none;
+}
+
+.tcg-state__diamond {
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: #8b1e24;
+  border: 1px solid #c5a059;
+}
+
+.tcg-state__title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(13px, 0.4vw + 11px, 15px);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-parchment);
+}
+
+.tcg-state__subtitle {
+  margin: 0;
+  max-width: 38ch;
+  font-family: var(--font-body);
+  font-size: clamp(15px, 0.4vw + 13px, 17px);
+  color: var(--text-muted);
+}
+
+.tcg-state__action {
+  margin-top: 8px;
+}
+
+@keyframes tcg-fan-left {
+  0%,
+  100% {
+    transform: translate(-2px, 2px) rotate(-6deg);
+    opacity: 0.72;
+  }
+  45%,
+  60% {
+    transform: translate(-22px, 5px) rotate(-24deg);
+    opacity: 0.95;
+  }
+}
+
+@keyframes tcg-fan-right {
+  0%,
+  100% {
+    transform: translate(2px, 2px) rotate(6deg);
+    opacity: 0.72;
+  }
+  45%,
+  60% {
+    transform: translate(22px, 5px) rotate(24deg);
+    opacity: 0.95;
+  }
+}
+
+@keyframes tcg-card-hover {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.04);
+  }
+}
+
+@keyframes tcg-gem-pulse {
+  from {
+    transform: rotate(45deg) scale(0.92);
+    filter: brightness(0.9);
+  }
+  to {
+    transform: rotate(45deg) scale(1.1);
+    filter: brightness(1.3);
+  }
+}
+
+@keyframes tcg-halo-pulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes tcg-diamond-breath {
+  0%,
+  100% {
+    transform: rotate(45deg) scale(0.94);
+    opacity: 0.5;
+  }
+  50% {
+    transform: rotate(45deg) scale(1.04);
+    opacity: 0.9;
+  }
+}
+
+@keyframes tcg-rune-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tcg-spark-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-58px) scale(0.2);
+  }
+}

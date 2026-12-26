@@ -1,0 +1,12 @@
+.gaming-toast {
+  background: #141115 !important;
+  color: #ebe3d5 !important;
+  border: 1px solid rgba(197, 160, 89, 0.58) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65) !important;
+  font-family: var(--font-title) !important;
+  font-size: 12px !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase;
+  padding: 14px 20px !important;
+}

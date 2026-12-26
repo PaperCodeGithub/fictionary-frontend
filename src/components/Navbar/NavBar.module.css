@@ -1,0 +1,313 @@
+.stickyWrap {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  background: rgba(8, 8, 11, 0.94);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.24);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+.header {
+  position: relative;
+  width: 100%;
+  max-width: 1320px;
+  height: var(--nav-h, 64px);
+  margin: 0 auto;
+  padding: 0 clamp(14px, 3vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text-ivory);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.3vw, 19px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.brand:hover {
+  color: var(--accent-gold-bright);
+}
+
+.crestDiamond {
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  border: 1px solid var(--accent-gold);
+  background: var(--accent-crimson);
+  flex-shrink: 0;
+}
+
+.brandAccent {
+  color: var(--accent-crimson-bright);
+}
+
+.desktopNav {
+  position: relative;
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.glider {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  border-top: 1px solid var(--accent-gold);
+  border-bottom: 1px solid var(--accent-gold);
+  background: rgba(139, 30, 36, 0.22);
+  pointer-events: none;
+  transition:
+    transform 0.32s var(--ease-relic),
+    width 0.32s var(--ease-relic),
+    opacity 0.2s ease;
+}
+
+.navLink {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: rgba(235, 227, 213, 0.72);
+  font-family: var(--font-title);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.navLink:hover {
+  color: var(--text-ivory);
+}
+
+.active {
+  color: var(--accent-gold-bright);
+}
+
+.logout {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  margin-left: 8px;
+  border: 1px solid rgba(169, 72, 80, 0.48);
+  background: rgba(139, 30, 36, 0.2);
+  color: var(--text-parchment);
+  font-family: var(--font-title);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.logout:hover {
+  border-color: var(--accent-gold);
+  background: rgba(139, 30, 36, 0.55);
+  color: var(--text-ivory);
+}
+
+.mobileActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(197, 160, 89, 0.28);
+  background: rgba(18, 16, 20, 0.92);
+  color: var(--text-parchment);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.iconBtn:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold-bright);
+}
+
+/* Mobile bottom dock */
+.mobileDock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 42;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  min-height: var(--dock-h, 68px);
+  padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+  background: rgba(9, 9, 12, 0.96);
+  border-top: 1px solid rgba(197, 160, 89, 0.3);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.dockItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 48px;
+  padding: 6px 2px;
+  color: var(--text-muted);
+  font-family: var(--font-title);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.dockActive {
+  color: var(--accent-gold-bright);
+}
+
+.dockActive::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 22%;
+  right: 22%;
+  height: 2px;
+  background: var(--accent-gold);
+}
+
+/* Grimoire drawer */
+.mobileOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(4, 4, 6, 0.78);
+  animation: overlayIn 0.22s ease both;
+}
+
+.mobilePanel {
+  width: min(86vw, 340px);
+  height: 100dvh;
+  padding: 20px 22px calc(28px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(139, 30, 36, 0.24), transparent 55%),
+    #0c0b0f;
+  border-left: 1px solid rgba(197, 160, 89, 0.34);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.8);
+  animation: panelIn 0.28s var(--ease-relic) both;
+}
+
+.mobileHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+}
+
+.mobileEyebrow {
+  font-family: var(--font-title);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.mobileRule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(197, 160, 89, 0.45), transparent);
+  margin-bottom: 10px;
+}
+
+.mobilePanel .navLink {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  justify-content: flex-start;
+  font-size: 12px;
+  border-left: 2px solid transparent;
+}
+
+.mobilePanel .active {
+  border-left-color: var(--accent-gold);
+  background: rgba(139, 30, 36, 0.16);
+}
+
+.mobileFooter {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(197, 160, 89, 0.18);
+}
+
+.mobileFooter .logout {
+  width: 100%;
+  min-height: 48px;
+  margin-left: 0;
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panelIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (min-width: 820px) {
+  .desktopNav {
+    display: flex;
+  }
+
+  .mobileActions,
+  .mobileDock,
+  .mobileOverlay {
+    display: none;
+  }
+}

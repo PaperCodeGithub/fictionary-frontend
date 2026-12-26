@@ -1,0 +1,1217 @@
+/* =====================================================================
+   FICTIONARY — HOME  (game main-menu edition)
+
+   1. Tokens
+   2. Hero shell
+   3. World layers (backdrop, moon, shade, rune line, fog, bats, embers, FX)
+   4. HUD (brand, social links, hint) + rail
+   5. Menu
+   6. Animations
+   7. Responsive (large → tablet → phone → tiny → short/landscape)
+   8. Input + accessibility
+===================================================================== */
+
+
+/* =====================================================================
+   1. TOKENS
+===================================================================== */
+
+.fic-home {
+  --ivory: #e9e0d3;
+  --ink: #08090b;
+  --crimson: #a94850;
+  --rose: #c06a72;
+  --copper: #c3a58e;
+
+  --nav-h: 72px;
+  --menu-w: min(660px, 58vw);
+  --pad-x: clamp(32px, 8.5vw, 142px);
+  --hud-x: clamp(30px, 4.4vw, 76px);
+  --hud-y: clamp(28px, 4.6vh, 46px);
+  --menu-pt: calc(var(--hud-y) + 54px);
+  --menu-pb: calc(var(--hud-y) + 54px);
+  --content-max: 450px;
+  --options-w: min(430px, 100%);
+
+  --fs-micro: clamp(10px, 0.5vw + 8px, 12px);
+  --fs-tagline: clamp(16px, 0.6vw + 13px, 21px);
+  --fs-option: clamp(15px, 0.55vw + 12px, 18px);
+  --fs-title: clamp(48px, 6.8vw, 96px);
+
+  --opt-h: clamp(50px, 6.8vh, 60px);
+  --opt-h-primary: calc(var(--opt-h) + 10px);
+  --opt-gap: 6px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* backdrop overscan: must stay >= the largest parallax shift so no edge shows */
+  --bleed: clamp(40px, 5vw, 96px);
+
+  /* backdrop zoom: crops the artwork's outer edge. Raise it if a thin blank
+     strip of the PNG ever peeks in at a side (1.04 = barely cropped). */
+  --zoom: 1.12;
+}
+
+
+/* =====================================================================
+   2. HERO SHELL
+===================================================================== */
+
+.fic-home {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  overflow: clip; /* never scrollable, never widens the page */
+  contain: paint; /* iOS Safari: keeps blended / transformed layers inside */
+  max-width: 100%;
+  background: var(--ink);
+  color: var(--ivory);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.fic-home--nav {
+  height: calc(100vh - var(--nav-h));
+  height: calc(100svh - var(--nav-h));
+}
+
+
+/* =====================================================================
+   3. WORLD LAYERS  (z-index: back → front)
+===================================================================== */
+
+.fic-home__moon,
+.fic-home__shade,
+.fic-home__vignette,
+.fic-home__grain,
+.fic-home__lightning {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---- backdrop: reveal, slow drift, independent pointer parallax ---- */
+.fic-home__backdrop {
+  position: absolute;
+  z-index: -8;
+  inset: calc(var(--bleed) * -1);
+  pointer-events: none;
+  background: url('/assets/fictionary-gothic-realm.png') center 48% / cover no-repeat;
+  scale: var(--zoom);
+  filter: contrast(1.08) saturate(1.13) brightness(1.1);
+  translate:
+    clamp(calc(var(--bleed) * -1), var(--parallax-x, 0px), var(--bleed))
+    clamp(calc(var(--bleed) * -1), var(--parallax-y, 0px), var(--bleed));
+  animation:
+    fic-world-reveal 1.8s var(--ease) backwards,
+    fic-world-drift 48s ease-in-out 1.8s infinite alternate;
+  will-change: translate, scale;
+}
+
+/* ---- blood moon glow (top right) ---- */
+.fic-home__moon {
+  z-index: -7;
+  background: radial-gradient(
+    ellipse 38% 46% at 92% 4%,
+    rgba(210, 62, 62, 0.26),
+    rgba(150, 30, 42, 0.1) 45%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  translate: calc(var(--parallax-x, 0px) * 0.5) calc(var(--parallax-y, 0px) * 0.5);
+  animation: fic-moon 8s ease-in-out infinite;
+}
+
+/* ---- balanced reading shade ---- */
+.fic-home__shade {
+  z-index: -6;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 6, 8, 0.92) 0%,
+      rgba(6, 7, 9, 0.78) 28%,
+      rgba(7, 7, 9, 0.38) 54%,
+      rgba(5, 5, 7, 0.1) 78%,
+      rgba(5, 5, 7, 0.32) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(4, 5, 7, 0.65),
+      transparent 32%,
+      rgba(4, 5, 7, 0.12) 75%,
+      rgba(4, 5, 7, 0.36)
+    );
+}
+
+/* ---- thin rune line beside the menu ---- */
+.fic-home__rune {
+  position: absolute;
+  z-index: -5;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--pad-x) - 36px);
+  width: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(195, 165, 142, 0.18) 18%,
+    rgba(169, 72, 80, 0.35) 50%,
+    rgba(195, 165, 142, 0.18) 82%,
+    transparent 100%
+  );
+  animation: fic-fade 1.4s 0.6s backwards;
+}
+
+.fic-home__rune::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -14px;
+  width: 29px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(195, 165, 142, 0.45), transparent);
+}
+
+/* ---- atmosphere canvas (desktop only) ---- */
+.fic-home__atmo {
+  position: absolute;
+  inset: 0;
+  z-index: -5;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.fic-home__atmo--glass {
+  -webkit-backdrop-filter: blur(2.5px);
+  backdrop-filter: blur(2.5px);
+}
+
+/* ---- fog: two seamless drifting layers ---- */
+.fic-home__fog {
+  position: absolute;
+  z-index: -4;
+  left: -6%;
+  bottom: -4%;
+  width: 220%;
+  height: 32%;
+  pointer-events: none;
+  opacity: 0.2;
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+  background-image:
+    radial-gradient(ellipse 22% 50% at 12% 70%, rgba(140, 100, 110, 0.3), transparent 70%),
+    radial-gradient(ellipse 28% 45% at 38% 55%, rgba(110, 80, 95, 0.24), transparent 70%),
+    radial-gradient(ellipse 24% 50% at 62% 75%, rgba(150, 105, 110, 0.28), transparent 70%),
+    radial-gradient(ellipse 26% 45% at 88% 60%, rgba(115, 85, 100, 0.24), transparent 70%);
+  translate: clamp(-3.5vw, calc(var(--parallax-x, 0px) * -1.6), 3.5vw) 0;
+  animation: fic-fog 80s linear infinite;
+}
+
+.fic-home__fog--b {
+  height: 24%;
+  bottom: -7%;
+  opacity: 0.14;
+  animation-duration: 120s;
+  animation-direction: reverse;
+}
+
+/* ---- bats ---- */
+.fic-home__bats {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  contain: paint;
+  pointer-events: none;
+}
+
+.fic-bat {
+  position: absolute;
+  top: var(--by);
+  left: 0;
+  width: calc(36px * var(--bs));
+  color: #060407;
+  opacity: 0;
+  animation: fic-bat var(--bd) linear var(--bdelay) infinite;
+}
+
+.fic-bat svg {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+  transform-origin: 50% 60%;
+  animation: fic-flap 0.32s ease-in-out infinite alternate;
+}
+
+/* ---- embers ---- */
+.fic-home__embers {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  contain: paint;
+  pointer-events: none;
+}
+
+.fic-home__embers span {
+  position: absolute;
+  bottom: -15px;
+  display: block;
+  border-radius: 50%;
+  background: #d18b64;
+  box-shadow: 0 0 5px rgba(218, 125, 77, 0.8), 0 0 12px rgba(179, 70, 53, 0.35);
+  opacity: 0;
+  animation: fic-ember-rise linear infinite;
+}
+
+/* ---- lightning ---- */
+.fic-home__lightning {
+  z-index: -2;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at 76% 28%,
+    rgba(190, 199, 220, 0.26),
+    rgba(133, 151, 184, 0.08) 25%,
+    transparent 58%
+  );
+  transition: opacity 50ms linear;
+}
+
+.fic-home--lightning .fic-home__lightning { opacity: 1; }
+
+.fic-home--lightning .fic-home__backdrop {
+  filter: contrast(1.1) saturate(1.12) brightness(1.3);
+}
+
+/* ---- cursor light ---- */
+.fic-home__cursor-light {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  left: 0;
+  width: var(--cursor-size, 420px);
+  height: var(--cursor-size, 420px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(207, 166, 133, var(--cursor-opacity, 0.12)) 0%,
+    rgba(143, 91, 76, 0.06) 35%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  transform: translate3d(
+    calc(var(--cursor-x, 50%) - 50%),
+    calc(var(--cursor-y, 50%) - 50%),
+    0
+  );
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ---- vignette + grain ---- */
+.fic-home__vignette {
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 85% 80% at 58% 48%,
+    transparent 62%,
+    rgba(2, 3, 5, 0.55) 100%
+  );
+}
+
+.fic-home__grain {
+  z-index: -1;
+  inset: -20%;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: fic-grain 0.9s steps(5) infinite;
+}
+
+
+/* =====================================================================
+   4. HUD  (BRAND, SOCIALS, HINT) + RAIL
+===================================================================== */
+
+.fic-hud {
+  position: absolute;
+  z-index: 3;
+  inset: var(--hud-y) var(--hud-x) var(--hud-y) max(var(--pad-x), env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  font-family: Arial, sans-serif;
+  font-size: var(--fs-micro);
+  letter-spacing: 0.22em;
+  animation: fic-fade 1.2s 0.9s backwards;
+}
+
+.fic-hud__top,
+.fic-hud__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+}
+
+/* ---- brand ---- */
+.fic-hud__brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.fic-hud__logo-link {
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 39px;
+  height: 39px;
+  transition: transform 250ms ease, filter 250ms ease;
+}
+
+.fic-hud__logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 5px rgba(210, 181, 132, 0.18));
+}
+
+.fic-hud__eyebrow {
+  color: var(--copper);
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  white-space: nowrap;
+}
+
+/* ---- social links ---- */
+.fic-hud__socials {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.fic-hud__socials a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  color: rgba(219, 200, 177, 0.72);
+  text-decoration: none;
+  border: 1px solid rgba(190, 164, 125, 0.16);
+  border-radius: 50%;
+  background: rgba(10, 10, 12, 0.28);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 220ms ease,
+    border-color 220ms ease,
+    background 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.fic-hud__socials a svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.7;
+}
+
+.fic-hud__socials a:focus-visible,
+.fic-hud__logo-link:focus-visible {
+  outline: 1px solid rgba(219, 200, 177, 0.8);
+  outline-offset: 4px;
+}
+
+/* ---- bottom hint ---- */
+.fic-hud__hint {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  color: #a39587;
+  white-space: nowrap;
+}
+
+.fic-hud__hint-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: fic-hint-in 0.4s var(--ease);
+}
+
+.fic-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b8454f;
+  box-shadow: 0 0 12px #c0434e;
+  animation: fic-pulse 1.7s infinite;
+}
+
+/* ---- vertical rail on the right ---- */
+.fic-rail {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: calc(var(--hud-x) - 8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: rgba(219, 200, 177, 0.55);
+  font: var(--fs-micro) Arial, sans-serif;
+  letter-spacing: 0.4em;
+  transform: translateY(-50%);
+  pointer-events: none;
+  animation: fic-fade 1.4s 1.1s backwards;
+}
+
+.fic-rail span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.fic-rail i {
+  width: 1px;
+  height: clamp(40px, 10vh, 90px);
+  background: linear-gradient(180deg, transparent, rgba(194, 120, 112, 0.7), transparent);
+}
+
+
+/* =====================================================================
+   5. MENU
+===================================================================== */
+
+.fic-menu {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: var(--menu-w);
+  height: 100%;
+  padding:
+    var(--menu-pt)
+    var(--pad-x)
+    var(--menu-pb)
+    max(var(--pad-x), env(safe-area-inset-left));
+}
+
+.fic-menu__content {
+  width: 100%;
+  max-width: var(--content-max);
+  min-width: 0;
+}
+
+.fic-rise {
+  animation: fic-rise 0.8s var(--ease) calc(var(--i, 0) * 90ms + 350ms) backwards;
+}
+
+/* edition line is only shown where the rail is hidden */
+.fic-menu__edition {
+  display: none;
+  color: #a18f81;
+  font: var(--fs-micro) Arial, sans-serif;
+  letter-spacing: 0.29em;
+}
+
+/* ---- title ---- */
+.fic-menu__title {
+  margin: 0;
+  color: #eee6da;
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  font-weight: 700;
+  font-size: var(--fs-title);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-shadow: 0 4px 35px #000;
+  white-space: nowrap;
+}
+
+.fic-menu__letter {
+  display: inline-block;
+  animation: fic-letter 0.9s var(--ease) calc(var(--i) * 75ms + 250ms) backwards;
+}
+
+.fic-menu__title-accent .fic-menu__letter {
+  color: var(--crimson);
+  animation:
+    fic-letter 0.9s var(--ease) calc(var(--i) * 75ms + 250ms) backwards,
+    fic-glow 4.5s ease-in-out calc(var(--i) * 0.5s + 1.8s) infinite;
+}
+
+/* ---- divider ---- */
+.fic-menu__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(370px, 100%);
+  margin: clamp(14px, 2.6vh, 26px) 0 clamp(12px, 2.2vh, 20px);
+  color: #b8a99a;
+  font: var(--fs-micro) / 1.2 Arial, sans-serif;
+  letter-spacing: 0.28em;
+  white-space: nowrap;
+}
+
+.fic-menu__divider i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #9d424b, rgba(157, 66, 75, 0.08));
+}
+
+.fic-menu__divider i:last-child {
+  background: linear-gradient(270deg, #9d424b, rgba(157, 66, 75, 0.08));
+}
+
+/* ---- tagline ---- */
+.fic-menu__tagline {
+  margin: 0;
+  max-width: 34ch;
+  color: #c5b9ac;
+  font: italic var(--fs-tagline) / 1.55 Georgia, serif;
+  text-shadow: 0 2px 14px #000;
+  text-wrap: pretty;
+}
+
+/* ---- options list ---- */
+.fic-menu__options {
+  display: grid;
+  gap: var(--opt-gap);
+  width: var(--options-w);
+  margin-top: clamp(16px, 3vh, 32px);
+}
+
+.fic-menu__option {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: var(--opt-h);
+  margin: 0;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-bottom-color: rgba(201, 183, 157, 0.17);
+  border-radius: 0;
+  background: rgba(8, 8, 10, 0.28);
+  color: #c8beb2;
+  font-family: Georgia, serif;
+  font-size: var(--fs-option);
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s,
+    transform 0.3s var(--ease);
+}
+
+/* selection marker */
+.fic-menu__option::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 2px;
+  background: var(--crimson);
+  box-shadow: 0 0 14px var(--crimson);
+  transform: scaleY(0);
+  transition: transform 0.3s var(--ease);
+}
+
+.fic-menu__option svg {
+  justify-self: end;
+  width: 19px;
+  height: 19px;
+  color: #aa8176;
+  transition: transform 0.3s var(--ease), color 0.25s;
+}
+
+.fic-menu__number {
+  color: var(--rose);
+  font: calc(var(--fs-option) - 3px) Arial, sans-serif;
+  letter-spacing: 0.15em;
+  opacity: 0.8;
+  transition: opacity 0.25s;
+}
+
+.fic-menu__option--primary {
+  min-height: var(--opt-h-primary);
+  border: 1px solid rgba(190, 117, 112, 0.75);
+  background: linear-gradient(105deg, rgba(106, 31, 43, 0.94), rgba(49, 17, 24, 0.87));
+  color: #f5e9dc;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  animation:
+    fic-rise 0.8s var(--ease) calc(var(--i, 0) * 90ms + 350ms) backwards,
+    fic-cta-glow 3.4s ease-in-out 2s infinite;
+}
+
+/* light sweeping across the primary button */
+.fic-menu__option--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 222, 200, 0.2) 50%, transparent 62%);
+  transform: translateX(-130%);
+  animation: fic-shine 5.5s ease-in-out 2.2s infinite;
+  pointer-events: none;
+}
+
+/* ---- countdown ---- */
+.fic-menu__countdown {
+  padding: 13px 16px;
+  border: 1px solid rgba(190, 117, 112, 0.5);
+  background: rgba(20, 12, 14, 0.78);
+}
+
+.fic-menu__status {
+  display: block;
+  margin-bottom: 7px;
+  color: #bd8e82;
+  font: var(--fs-micro) / 1.3 Arial, sans-serif;
+  letter-spacing: 0.2em;
+}
+
+
+/* =====================================================================
+   6. ANIMATIONS
+===================================================================== */
+
+@keyframes fic-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes fic-fade {
+  from { opacity: 0; }
+}
+
+@keyframes fic-letter {
+  from { opacity: 0; transform: translateY(0.3em); filter: blur(10px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes fic-world-reveal {
+  from { opacity: 0.35; scale: calc(var(--zoom) + 0.06); }
+  to   { opacity: 1;    scale: var(--zoom); }
+}
+
+@keyframes fic-world-drift {
+  from { scale: var(--zoom); }
+  to   { scale: calc(var(--zoom) + 0.04); }
+}
+
+@keyframes fic-moon {
+  0%, 100% { opacity: 0.75; }
+  50%      { opacity: 1; }
+}
+
+@keyframes fic-fog {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes fic-bat {
+  0%   { opacity: 0; transform: translate3d(-8vw, 0, 0); }
+  6%   { opacity: 0.8; }
+  50%  { transform: translate3d(50vw, var(--bw), 0); }
+  94%  { opacity: 0.8; }
+  100% { opacity: 0; transform: translate3d(108vw, calc(var(--bw) * -0.6), 0); }
+}
+
+@keyframes fic-flap {
+  from { transform: scaleY(1); }
+  to   { transform: scaleY(0.4); }
+}
+
+@keyframes fic-ember-rise {
+  0%   { opacity: 0; transform: translate3d(0, 0, 0); }
+  12%  { opacity: 0.7; }
+  75%  { opacity: 0.45; }
+  100% { opacity: 0; transform: translate3d(35px, -105vh, 0); }
+}
+
+@keyframes fic-grain {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-3%, 2%); }
+  40%  { transform: translate(2%, -3%); }
+  60%  { transform: translate(-2%, -1%); }
+  80%  { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes fic-glow {
+  0%, 100% { text-shadow: 0 0 0 rgba(190, 60, 72, 0); }
+  50%      { text-shadow: 0 0 30px rgba(200, 62, 74, 0.6); }
+}
+
+@keyframes fic-pulse {
+  50% { opacity: 0.45; box-shadow: 0 0 3px #b23e4a; }
+}
+
+@keyframes fic-cta-glow {
+  0%, 100% { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25), 0 0 0 rgba(190, 70, 80, 0); }
+  50%      { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25), 0 0 26px rgba(190, 70, 80, 0.4); }
+}
+
+@keyframes fic-shine {
+  0%, 55% { transform: translateX(-130%); }
+  100%    { transform: translateX(130%); }
+}
+
+@keyframes fic-hint-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+/* =====================================================================
+   7. RESPONSIVE
+===================================================================== */
+
+/* ---- desktop-only extras: counter-parallax on the menu ---- */
+@media (hover: hover) and (min-width: 901px) {
+  .fic-menu__content {
+    translate: calc(var(--parallax-x, 0px) * -0.14) calc(var(--parallax-y, 0px) * -0.14);
+  }
+}
+
+/* ---- ultra-wide ---- */
+@media (min-width: 1600px) {
+  .fic-home {
+    --menu-w: 740px;
+    --content-max: 500px;
+    --options-w: min(460px, 100%);
+  }
+}
+
+/* ---- small laptops / large tablets ---- */
+@media (max-width: 1100px) {
+  .fic-home {
+    --menu-w: 64%;
+    --pad-x: clamp(36px, 6.5vw, 80px);
+  }
+
+  .fic-menu { padding-right: 32px; }
+  .fic-home__backdrop { background-position: 58% center; }
+}
+
+/* ---- tablets ---- */
+@media (max-width: 900px) {
+  .fic-home {
+    --nav-h: 64px;
+    --menu-w: 72%;
+    --pad-x: clamp(28px, 6vw, 60px);
+    --content-max: 410px;
+    --fs-title: clamp(66px, 11vw, 100px);
+    min-height: 500px;
+  }
+
+  .fic-rail { display: none; }
+  .fic-menu__edition { display: block; margin-bottom: 12px; }
+  .fic-home__backdrop { background-position: 60% center; }
+  .fic-home__rune { opacity: 0.45; }
+
+  .fic-home__shade {
+    background:
+      linear-gradient(90deg, rgba(5, 6, 8, 0.92), rgba(5, 6, 8, 0.72) 58%, rgba(5, 6, 8, 0.34)),
+      linear-gradient(0deg, rgba(4, 5, 7, 0.62), transparent 50%);
+  }
+
+  .fic-hud__top { gap: 14px; }
+  .fic-hud__brand { gap: 10px; }
+  .fic-hud__logo-link { width: 34px; height: 34px; }
+  .fic-hud__socials { gap: 5px; }
+  .fic-hud__socials a { width: 32px; height: 32px; }
+}
+
+/* ---- phones: centred layout, height-aware, scrolls rather than clips ---- */
+@media (max-width: 560px) {
+  .fic-home {
+    --hud-x: 18px;
+    --hud-y: max(22px, env(safe-area-inset-top));
+    --pad-x: clamp(20px, 6vw, 32px);
+    --menu-pt: calc(var(--hud-y) + 74px);
+    --menu-pb: calc(var(--hud-y) + 32px);
+    --menu-w: 100%;
+    --content-max: 400px;
+    --options-w: 100%;
+    --fs-title: clamp(46px, 14.5vw, 80px);
+    --fs-micro: 10px;
+    --fs-option: 14px;
+    --fs-tagline: clamp(14px, 4vw, 16px);
+    --opt-h: clamp(42px, 6.2svh, 50px);
+    --opt-h-primary: calc(var(--opt-h) + 6px);
+    --opt-gap: 4px;
+    min-height: 480px;
+  }
+
+  .fic-hud {
+    left: max(var(--hud-x), env(safe-area-inset-left));
+    right: max(var(--hud-x), env(safe-area-inset-right));
+    bottom: max(var(--hud-y), env(safe-area-inset-bottom));
+    letter-spacing: 0.14em;
+  }
+
+  .fic-hud__top {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .fic-hud__bottom { justify-content: center; }
+
+  .fic-hud__brand { justify-content: center; gap: 9px; }
+  .fic-hud__logo-link { width: 29px; height: 29px; }
+  .fic-hud__eyebrow { font-size: 9px; letter-spacing: 0.13em; }
+
+  .fic-hud__socials { justify-content: center; gap: 9px; }
+  .fic-hud__socials a { width: 31px; height: 31px; }
+  .fic-hud__socials a svg { width: 14px; height: 14px; }
+
+  .fic-hud__hint { max-width: 100%; letter-spacing: 0.12em; }
+
+  .fic-home__rune { display: none; }
+  .fic-home__backdrop { background-position: 63% center; }
+
+  .fic-home__shade {
+    background:
+      linear-gradient(0deg, rgba(4, 5, 7, 0.72), transparent 55%, rgba(4, 5, 7, 0.24)),
+      rgba(5, 6, 8, 0.72);
+  }
+
+  .fic-menu {
+    justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-inline:
+      max(var(--pad-x), env(safe-area-inset-left))
+      max(var(--pad-x), env(safe-area-inset-right));
+  }
+
+  .fic-menu::-webkit-scrollbar { display: none; }
+
+  /* margin:auto centres when there is room and lets the menu scroll when not */
+  .fic-menu__content {
+    margin: auto;
+    text-align: center;
+  }
+
+  .fic-menu__edition {
+    margin: 0 0 clamp(6px, 1.4svh, 12px);
+    padding-left: 0.29em;
+  }
+
+  .fic-menu__title { translate: -0.04em 0; }
+
+  .fic-menu__divider,
+  .fic-menu__tagline,
+  .fic-menu__options { margin-inline: auto; }
+
+  .fic-menu__divider {
+    gap: 9px;
+    letter-spacing: 0.2em;
+    margin-top: clamp(10px, 2svh, 18px);
+    margin-bottom: clamp(8px, 1.6svh, 14px);
+  }
+
+  .fic-menu__options { margin-top: clamp(12px, 2.4svh, 24px); }
+
+  /* equal side columns so the label is truly centred */
+  .fic-menu__option {
+    grid-template-columns: 24px minmax(0, 1fr) 24px;
+    gap: 10px;
+    padding: 0 13px;
+    text-align: center;
+  }
+
+  .fic-menu__number { text-align: left; }
+  .fic-menu__option svg { width: 18px; height: 18px; }
+
+  .fic-menu__title {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  /* container-based title size: always fits the centred column */
+  .fic-menu__content { container-type: inline-size; }
+}
+
+@supports (width: 1cqw) {
+  @media (max-width: 560px) {
+    .fic-menu__title { font-size: clamp(32px, 10.8cqw, 80px); }
+  }
+}
+
+/* ---- small / short phones ---- */
+@media (max-width: 560px) and (max-height: 740px) {
+  .fic-home {
+    --menu-pt: calc(var(--hud-y) + 70px);
+    --menu-pb: calc(var(--hud-y) + 24px);
+    --fs-title: clamp(46px, 14vw, 66px);
+    --fs-tagline: 14px;
+  }
+
+  .fic-menu__tagline { line-height: 1.4; }
+}
+
+/* ---- tall phones ---- */
+@media (max-width: 560px) and (min-height: 800px) {
+  .fic-home { --opt-h: 50px; --opt-h-primary: 56px; }
+  .fic-menu__options { margin-top: 28px; }
+}
+
+/* ---- tiny phones (iPhone SE / mini, 360px Androids) ---- */
+@media (max-width: 380px) {
+  .fic-home {
+    --pad-x: 18px;
+    --fs-title: clamp(42px, 14vw, 56px);
+    --opt-h: clamp(40px, 6svh, 46px);
+  }
+
+  .fic-hud__top { gap: 9px; }
+  .fic-hud__eyebrow { letter-spacing: 0.1em; font-size: 9px; }
+  .fic-hud__socials { gap: 7px; }
+  .fic-hud__socials a { width: 29px; height: 29px; }
+
+  .fic-menu__divider { gap: 7px; letter-spacing: 0.14em; }
+  .fic-menu__option { gap: 8px; padding: 0 11px; letter-spacing: 0.02em; }
+}
+
+/* ---- mobile: remove the glass/window effect, lantern light and lightning flash ---- */
+@media (max-width: 900px), (pointer: coarse) {
+  .fic-home__atmo,
+  .fic-home__atmo--glass,
+  .fic-home__cursor-light,
+  .fic-home__lightning { display: none !important; }
+
+  .fic-home--lightning .fic-home__backdrop {
+    filter: contrast(1.08) saturate(1.13) brightness(1.1);
+  }
+}
+
+/* ---- short screens (laptops, split windows, landscape tablets) ---- */
+@media (max-height: 760px) and (min-width: 561px) {
+  .fic-home {
+    --menu-pt: calc(var(--hud-y) + 40px);
+    --menu-pb: calc(var(--hud-y) + 40px);
+    --opt-h: 46px;
+    --opt-h-primary: 54px;
+    --opt-gap: 4px;
+    --fs-tagline: 16px;
+  }
+
+  .fic-menu__divider { margin-top: 12px; margin-bottom: 10px; }
+  .fic-menu__options { margin-top: 14px; }
+}
+
+@media (max-height: 580px) and (min-width: 561px) {
+  .fic-home,
+  .fic-home--nav { min-height: 0; }
+
+  .fic-home {
+    --menu-pt: 56px;
+    --menu-pb: 44px;
+    --fs-title: clamp(52px, 7vw, 72px);
+    --opt-h: 38px;
+    --opt-h-primary: 44px;
+    --opt-gap: 2px;
+    --fs-tagline: 14px;
+  }
+
+  .fic-menu__tagline { display: none; }
+  .fic-menu__divider { margin: 8px 0; }
+  .fic-menu__options { margin-top: 8px; }
+}
+
+/* ---- phone landscape (incl. notches: safe-area aware) ---- */
+@media (max-width: 960px) and (orientation: landscape) and (max-height: 520px) {
+  .fic-home,
+  .fic-home--nav { min-height: 0; }
+
+  .fic-home {
+    --menu-w: 66%;
+    --pad-x: max(6vw, env(safe-area-inset-left));
+    --menu-pt: 48px;
+    --menu-pb: 40px;
+    --content-max: 360px;
+    --fs-title: clamp(46px, 8vw, 66px);
+    --opt-h: 36px;
+    --opt-h-primary: 42px;
+    --opt-gap: 2px;
+  }
+
+  .fic-menu {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+
+  .fic-menu::-webkit-scrollbar { display: none; }
+  .fic-menu__content { margin-block: auto; }
+
+  .fic-menu__edition,
+  .fic-menu__tagline,
+  .fic-hud__hint { display: none; }
+
+  .fic-menu__divider { margin: 8px 0; }
+  .fic-menu__options { margin-top: 8px; }
+}
+
+
+/* =====================================================================
+   8. INPUT + ACCESSIBILITY
+===================================================================== */
+
+/* ---- mouse / trackpad: hover effects only where hover really exists ---- */
+@media (hover: hover) {
+  .fic-hud__logo-link:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 9px rgba(210, 181, 132, 0.35));
+  }
+
+  .fic-hud__socials a:hover {
+    color: #e0c49a;
+    border-color: rgba(190, 164, 125, 0.55);
+    background: rgba(190, 164, 125, 0.09);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  }
+
+  .fic-menu__option:hover,
+  .fic-menu__option:focus-visible {
+    transform: translateX(6px);
+    border-color: rgba(174, 119, 105, 0.45);
+    background: rgba(24, 15, 18, 0.82);
+    color: #fff0df;
+  }
+
+  .fic-menu__option:hover::before,
+  .fic-menu__option:focus-visible::before { transform: scaleY(1); }
+
+  .fic-menu__option:hover .fic-menu__number,
+  .fic-menu__option:focus-visible .fic-menu__number { opacity: 1; }
+
+  .fic-menu__option:hover svg,
+  .fic-menu__option:focus-visible svg {
+    transform: translate(2px, -2px);
+    color: #e0b3a3;
+  }
+
+  .fic-menu__option--primary:hover,
+  .fic-menu__option--primary:focus-visible {
+    border-color: #d29a8a;
+    background: linear-gradient(105deg, #8b3443, #4c1b26);
+  }
+}
+
+/* ---- touch: press feedback ---- */
+@media (hover: none) {
+  .fic-menu__option:active {
+    transform: scale(0.985);
+    background: rgba(24, 15, 18, 0.82);
+  }
+
+  .fic-menu__option:active::before { transform: scaleY(1); }
+
+  .fic-hud__socials a:active {
+    color: #e0c49a;
+    border-color: rgba(190, 164, 125, 0.55);
+    background: rgba(190, 164, 125, 0.12);
+  }
+}
+
+/* ---- coarse pointers (phones, tablets): lighter scene, bigger hit areas ---- */
+@media (pointer: coarse) {
+  .fic-home__atmo,
+  .fic-home__cursor-light { display: none; }
+
+  .fic-home__backdrop { scale: calc(var(--zoom) - 0.01); }
+
+  /* no parallax on touch: keep the backdrop exactly screen-sized (zoom still crops the edge) */
+  .fic-home__backdrop { inset: 0; translate: none; will-change: scale; }
+
+  /* blended, oversized, animated grain is the heaviest layer on phones, and barely visible */
+  .fic-home__grain { display: none; }
+
+  .fic-menu__option { min-height: max(var(--opt-h), 44px); }
+
+  /* grow the tap area to 44px without changing the visual size */
+  .fic-hud__socials a::after,
+  .fic-hud__logo-link::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+.fic-menu__option:focus-visible {
+  outline: 2px solid #d29a8a;
+  outline-offset: 3px;
+}
+
+.fic-menu__option:focus:not(:focus-visible) { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fic-home *,
+  .fic-home *::before,
+  .fic-home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .fic-home__atmo { display: none; }
+
+  .fic-home__backdrop {
+    inset: 0;
+    scale: var(--zoom);
+    translate: none;
+    will-change: auto;
+  }
+
+  .fic-home__fog,
+  .fic-home__bats,
+  .fic-home__embers,
+  .fic-home__cursor-light { display: none; }
+
+  .fic-menu__content,
+  .fic-home__moon { translate: none; }
+}
+
+@media (forced-colors: active) {
+  .fic-menu__option { border: 1px solid CanvasText; }
+  .fic-menu__option:focus-visible { outline-color: Highlight; }
+}

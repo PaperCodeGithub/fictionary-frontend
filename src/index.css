@@ -1,0 +1,246 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Core Dark Gothic TCG Palette */
+  --bg-void: #07080a;
+  --surface-obsidian: #0f0e11;
+  --surface-elevated: #17151a;
+  --surface-inset: #0b0a0d;
+
+  /* Borders & Metallic Accents */
+  --border-gold: rgba(197, 160, 89, 0.34);
+  --border-gold-strong: rgba(217, 188, 122, 0.58);
+  --border-iron: rgba(195, 185, 172, 0.16);
+
+  /* Semantic Accents */
+  --accent-gold: #c5a059;
+  --accent-gold-bright: #d9bc7a;
+  --accent-crimson: #8b1e24;
+  --accent-crimson-bright: #a94850;
+  --accent-copper: #c3a58e;
+
+  /* Typography */
+  --text-parchment: #ebe3d5;
+  --text-ivory: #f3ece0;
+  --text-muted: #9e9386;
+  --font-display: 'Cinzel Decorative', Georgia, serif;
+  --font-title: 'Cinzel', Georgia, serif;
+  --font-body: 'Crimson Pro', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-relic: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --nav-h: 64px;
+  --dock-h: 68px;
+
+  font-family: var(--font-body);
+  color: var(--text-parchment);
+  background: var(--bg-void);
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  max-width: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  background: var(--bg-void);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100dvh;
+  max-width: 100%;
+  overflow-x: clip;
+  background: var(--bg-void);
+  color: var(--text-parchment);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 52% at 50% -8%, rgba(139, 30, 36, 0.28), transparent 62%),
+    radial-gradient(ellipse 56% 48% at 88% 92%, rgba(197, 160, 89, 0.14), transparent 65%),
+    linear-gradient(180deg, #120e13 0%, #0b090d 54%, #09080b 100%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--accent-crimson);
+  color: var(--text-ivory);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared Dark Gothic page shell */
+.tcg-page {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100dvh - var(--nav-h));
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  padding: clamp(20px, 4vw, 48px) clamp(14px, 4vw, 40px) clamp(88px, 10vw, 72px);
+}
+
+.tcg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--border-gold);
+  background: linear-gradient(180deg, rgba(28, 24, 29, 0.96), rgba(14, 12, 16, 0.98));
+  color: var(--text-parchment);
+  font-family: var(--font-title);
+  font-size: clamp(12px, 0.4vw + 11px, 13px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease-relic),
+    border-color 0.2s var(--ease-relic),
+    background 0.25s var(--ease-relic),
+    box-shadow 0.25s var(--ease-relic);
+}
+
+.tcg-btn:hover:not(:disabled) {
+  border-color: var(--border-gold-strong);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(217, 188, 122, 0.22);
+}
+
+.tcg-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.tcg-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tcg-btn--primary {
+  border-color: rgba(197, 160, 89, 0.52);
+  background: linear-gradient(180deg, #9a242b 0%, #68161c 100%);
+  color: var(--text-ivory);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(240, 214, 186, 0.22);
+}
+
+.tcg-btn--primary:hover:not(:disabled) {
+  border-color: var(--accent-gold-bright);
+  background: linear-gradient(180deg, #ae2b33 0%, #781b22 100%);
+}
+
+/* Override legacy font utility classes cleanly */
+.font-pixel,
+.font-arcade,
+.retro-header {
+  font-family: var(--font-title) !important;
+  text-shadow: none !important;
+}
+
+/* Shared fanned gothic card backs (Login Gate & Finale) */
+.fan-card {
+  position: absolute;
+  width: 280px;
+  height: 410px;
+  border: 1px solid rgba(197, 160, 89, 0.28);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(139, 30, 36, 0.22), transparent 62%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(197, 160, 89, 0.03) 0 8px,
+      transparent 8px 16px
+    ),
+    #0e0c11;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.fan-card__sigil {
+  width: 72px;
+  height: 72px;
+  border: 1px solid rgba(197, 160, 89, 0.34);
+  transform: rotate(45deg);
+  box-shadow: inset 0 0 0 8px rgba(139, 30, 36, 0.2);
+}
+
+.fan-card--left {
+  transform: translateX(-118px) rotate(-13deg);
+}
+
+.fan-card--right {
+  transform: translateX(118px) rotate(13deg);
+}
+
+@media (max-width: 720px) {
+  .fan-card {
+    display: none;
+  }
+}
+
+@media (min-width: 820px) {
+  .tcg-page {
+    padding-bottom: clamp(48px, 6vw, 72px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
