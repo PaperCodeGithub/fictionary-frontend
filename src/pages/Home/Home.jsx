@@ -454,7 +454,7 @@ const Home = () => {
             </a>
 
             <span className="fic-hud__eyebrow">
-              THE DEBATING SOCIETY PRESENCE
+              THE DEBATING SOCIETY PRESENTS
             </span>
           </div>
 
